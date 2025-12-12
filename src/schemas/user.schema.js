@@ -9,6 +9,7 @@ const userSchema = new Schema({
     hashedPassword: { type: String, required: true },
     address: { type: String },
     image: { type: String },
+    isActive: { type: Boolean, default: true },
     gender: { type: String, enum: [Genders.MALE, Genders.FEMALE] },
     role: {
         type: String, enum: [
