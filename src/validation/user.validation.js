@@ -1,9 +1,10 @@
 import Joi from "joi";
+import { Genders } from '../enums/index.js';
 
 class UserValidator {
     static phoneRegex = /^\+[1-9]\d{1,14}$/;
     static passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
-    
+
     create(data) {
         const user = Joi.object({
             fullName: Joi.string().optional(),
@@ -17,6 +18,7 @@ class UserValidator {
         return user.validate(data);
     }
 
+
     update(data) {
         const user = Joi.object({
             fullName: Joi.string().optional(),
@@ -28,6 +30,7 @@ class UserValidator {
             gender: Joi.string().valid(Genders.MALE, Genders.FEMALE).optional(),
             isActive: Joi.bool().optional()
         });
+        return user.validate(data);
     }
 
     signin(data) {

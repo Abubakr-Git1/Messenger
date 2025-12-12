@@ -6,6 +6,7 @@ export const envConfig = {
     MONGO_URI: String(process.env.MONGO_URI),
     SUPERADMIN: {
         PHONE: String(process.env.SUPERADMIN_PHONE),
+        EMAIL: String(process.env.SUPERADMIN_EMAIL),
         PASSWORD: String(process.env.SUPERADMIN_PASSWORD)
     },
     TOKEN: {
